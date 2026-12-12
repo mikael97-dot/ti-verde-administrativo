@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Guia Interativo de TI Verde, Sustentabilidade e Segurança da Informação nas Seções Administrativas da Polícia Militar. Acesso aberto, sem dados sensíveis." />
+  <title>TI Verde &amp; Segurança da Informação | Administração Policial Militar</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & RESET (100% OFFLINE / SEM DEPENDÊNCIAS EXTERNAS)
+       ========================================================================== */
+    :root {
+      --navy-950: #091322;
+      --navy-900: #0f1e36;
+      --navy-800: #172c4d;
+      --navy-700: #223f6b;
+      --navy-100: #e7eef8;
+      --navy-50:  #f3f6fb;
+
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-100: #d1fae5;
+      --emerald-50:  #ecfdf5;
+
+      --amber-600: #d97706;
+      --amber-100: #fef3c7;
+      --amber-50:  #fffbeb;
+
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50:  #f8fafc;
+      --white:     #ffffff;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.12);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      color: var(--slate-800);
+      background-color: var(--slate-50);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       HEADER INSTITUCIONAL
+       ========================================================================== */
+    .hero-header {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 65%, #0d3b38 100%);
+      color: var(--white);
+      padding: 2rem 1.25rem 2.5rem;
+      border-bottom: 4px solid var(--emerald-500);
+      position: relative;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-full);
+      letter-spacing: 0.02em;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--emerald-500);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+
+    .unit-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--slate-100);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-full);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1.65fr 1fr;
+      }
+      .hero-header {
+        padding: 2.5rem 2rem 3rem;
+      }
+    }
+
+    .hero-title {
+      font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title span {
+      color: #6ee7b7;
+    }
+
+    .hero-subtitle {
+      color: #cbd5e1;
+      font-size: 1rem;
+      max-width: 64ch;
+    }
+
+    .hero-notice {
+      background: rgba(9, 19, 34, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-notice-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #6ee7b7;
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-notice p {
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       NAVEGAÇÃO POR ABAS (STICKY & RESPONSIVA)
+       ========================================================================== */
+    .nav-wrapper {
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      padding: 0.65rem 1rem;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--slate-600);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--slate-100);
+      color: var(--navy-900);
+    }
+
+    .tab-btn.active {
+      background: var(--navy-900);
+      color: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn.active svg {
+      color: var(--emerald-500);
+    }
+
+    /* ==========================================================================
+       CONTEÚDO PRINCIPAL & SEÇÕES
+       ========================================================================== */
+    main {
+      flex: 1;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      margin-bottom: 1.75rem;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--emerald-700);
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-100);
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-full);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      letter-spacing: -0.015em;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-desc {
+      color: var(--slate-600);
+      max-width: 72ch;
+      font-size: 0.98rem;
+    }
+
+    /* ==========================================================================
+       CARDS & GRIDS
+       ========================================================================== */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--slate-300);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .icon-navy {
+      background: var(--navy-100);
+      color: var(--navy-800);
+    }
+
+    .icon-emerald {
+      background: var(--emerald-100);
+      color: var(--emerald-700);
+    }
+
+    .icon-amber {
+      background: var(--amber-100);
+      color: var(--amber-600);
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--slate-600);
+    }
+
+    /* Seções Administrativas Pills */
+    .sectors-banner {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-left: 5px solid var(--navy-800);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sectors-banner h3 {
+      font-size: 1.05rem;
+      color: var(--navy-900);
+      margin-bottom: 0.4rem;
+    }
+
+    .sector-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+    }
+
+    .sector-tag {
+      background: var(--navy-50);
+      border: 1px solid var(--navy-100);
+      color: var(--navy-800);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-full);
+    }
+
+    /* ==========================================================================
+       ABA 2: GUIA PRÁTICO POR EIXO (FILTROS & ACCORDION CARDS)
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+      background: var(--white);
+      border: 1px solid var(--slate-300);
+      color: var(--slate-700);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--navy-700);
+      color: var(--navy-900);
+    }
+
+    .filter-btn.active {
+      background: var(--emerald-700);
+      border-color: var(--emerald-700);
+      color: var(--white);
+    }
+
+    .axis-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .axis-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .axis-card.hidden {
+      display: none;
+    }
+
+    .axis-header {
+      width: 100%;
+      background: var(--white);
+      border: none;
+      padding: 1.25rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s ease;
+    }
+
+    .axis-header:hover {
+      background: var(--slate-50);
+    }
+
+    .axis-header-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .axis-number {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--navy-900);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .axis-title-group h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 0.15rem;
+    }
+
+    .axis-title-group span {
+      font-size: 0.84rem;
+      color: var(--slate-500);
+    }
+
+    .chevron-icon {
+      flex-shrink: 0;
+      color: var(--slate-500);
+      transition: transform 0.22s ease;
+    }
+
+    .axis-card.open .chevron-icon {
+      transform: rotate(180deg);
+      color: var(--navy-900);
+    }
+
+    .axis-body {
+      display: none;
+      padding: 0 1.4rem 1.4rem;
+      border-top: 1px solid var(--slate-100);
+      background: var(--slate-50);
+    }
+
+    .axis-card.open .axis-body {
+      display: block;
+    }
+
+    .dual-columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 1.1rem;
+    }
+
+    @media (min-width: 720px) {
+      .dual-columns {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .pillar-box {
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--slate-200);
+    }
+
+    .pillar-box.green {
+      border-top: 3px solid var(--emerald-600);
+    }
+
+    .pillar-box.blue {
+      border-top: 3px solid var(--navy-700);
+    }
+
+    .pillar-box h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .pillar-box.green h4 { color: var(--emerald-700); }
+    .pillar-box.blue h4 { color: var(--navy-800); }
+
+    .pillar-box ul {
+      padding-left: 1.15rem;
+      font-size: 0.9rem;
+      color: var(--slate-700);
+    }
+
+    .pillar-box li {
+      margin-bottom: 0.4rem;
+    }
+
+    .action-tip {
+      margin-top: 0.9rem;
+      background: var(--amber-50);
+      border: 1px solid var(--amber-100);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      font-size: 0.87rem;
+      color: #78350f;
+    }
+
+    /* ==========================================================================
+       ABA 3: CHECKLIST INTERATIVO DE AUTOAVALIAÇÃO
+       ========================================================================== */
+    .maturity-panel {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .maturity-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .maturity-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--radius-full);
+      background: var(--slate-100);
+      color: var(--slate-800);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--slate-200);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--navy-700), var(--emerald-500));
+      border-radius: var(--radius-full);
+      transition: width 0.3s ease;
+    }
+
+    .checklist-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.1rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      user-select: none;
+    }
+
+    .check-item:hover {
+      border-color: var(--navy-700);
+    }
+
+    .check-item.checked {
+      background: var(--emerald-50);
+      border-color: var(--emerald-500);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--emerald-600);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-content {
+      flex: 1;
+    }
+
+    .check-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      margin-bottom: 0.3rem;
+    }
+
+    .tag-sec {
+      background: var(--navy-100);
+      color: var(--navy-800);
+    }
+
+    .tag-eco {
+      background: var(--emerald-100);
+      color: var(--emerald-700);
+    }
+
+    .check-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--slate-900);
+      display: block;
+    }
+
+    .check-sub {
+      font-size: 0.85rem;
+      color: var(--slate-600);
+      display: block;
+      margin-top: 0.15rem;
+    }
+
+    .feedback-box {
+      background: var(--navy-50);
+      border: 1px solid var(--navy-100);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .feedback-box h4 {
+      color: var(--navy-900);
+      font-size: 0.98rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .feedback-list {
+      padding-left: 1.2rem;
+      font-size: 0.88rem;
+      color: var(--slate-700);
+    }
+
+    .feedback-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary {
+      background: var(--navy-900);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-800);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      border-color: var(--slate-300);
+      color: var(--slate-700);
+    }
+
+    .btn-outline:hover {
+      background: var(--slate-100);
+      color: var(--slate-900);
+    }
+
+    /* ==========================================================================
+       ABA 4: CALCULADORA DE IMPACTO
+       ========================================================================== */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 820px) {
+      .calc-layout {
+        grid-template-columns: 1fr 1.2fr;
+      }
+    }
+
+    .slider-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      gap: 0.5rem;
+    }
+
+    .slider-header label {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--navy-900);
+    }
+
+    .slider-val {
+      background: var(--emerald-100);
+      color: var(--emerald-700);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--emerald-600);
+      height: 8px;
+      cursor: pointer;
+    }
+
+    .slider-hint {
+      font-size: 0.8rem;
+      color: var(--slate-500);
+      margin-top: 0.35rem;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 1rem;
+    }
+
+    .metric-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-card.highlight {
+      background: linear-gradient(145deg, var(--navy-900), var(--navy-800));
+      color: var(--white);
+      border-color: var(--navy-700);
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-500);
+      margin-bottom: 0.35rem;
+    }
+
+    .metric-card.highlight .metric-label {
+      color: #93c5fd;
+    }
+
+    .metric-number {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--emerald-700);
+      line-height: 1.15;
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-card.highlight .metric-number {
+      color: #6ee7b7;
+    }
+
+    .metric-note {
+      font-size: 0.82rem;
+      color: var(--slate-600);
+    }
+
+    .metric-card.highlight .metric-note {
+      color: #cbd5e1;
+    }
+
+    /* ==========================================================================
+       ABA 5: METODOLOGIA PDCA
+       ========================================================================== */
+    .pdca-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .pdca-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1.3rem;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pdca-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      color: var(--white);
+    }
+
+    .p-bg { background: var(--navy-800); }
+    .d-bg { background: var(--emerald-700); }
+    .c-bg { background: #0369a1; }
+    .a-bg { background: #0f766e; }
+
+    /* ==========================================================================
+       TOAST NOTIFICATION & FOOTER
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--navy-950);
+      color: var(--white);
+      border-left: 4px solid var(--emerald-500);
+      padding: 0.85rem 1.2rem;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.9rem;
+      font-weight: 500;
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      background: var(--navy-950);
+      color: #94a3b8;
+      padding: 1.75rem 1.25rem;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--navy-800);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-inner strong {
+      color: var(--white);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       CABEÇALHO INSTITUCIONAL ABERTO
+       ======================================================================== -->
+  <header class="hero-header">
+    <div class="container">
+      <div class="badge-row">
+        <span class="status-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          Acesso Aberto &bull; Sem Dados Sensíveis &bull; GitHub Pages
+        </span>
+        <span class="unit-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Aplicável a qualquer Unidade ou Seção Administrativa da PM
+        </span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="hero-title">
+            Guia Interativo: <span>TI Verde &amp; Segurança da Informação</span> na Administração Policial Militar
+          </h1>
+          <p class="hero-subtitle">
+            Boas práticas de sustentabilidade, economia de recursos e proteção de dados nas rotinas administrativas das Organizações Policiais Militares (OPMs), alinhadas à metodologia PDCA.
+          </p>
+        </div>
+
+        <aside class="hero-notice" aria-label="Aviso de privacidade e acesso aberto">
+          <div class="hero-notice-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+            Ambiente 100% Público &amp; Seguro
+          </div>
+          <p>
+            Esta ferramenta não exige login, não coleta dados pessoais e não transmite informações a servidores externos. Todo progresso do checklist é salvo apenas localmente no seu próprio navegador.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       NAVEGAÇÃO POR ABAS
+       ======================================================================== -->
+  <nav class="nav-wrapper" aria-label="Seções do Guia">
+    <div class="container">
+      <div class="nav-tabs" role="tablist">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="visao-geral">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          Visão Geral &amp; Pilares
+        </button>
+
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="guia-pratico">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Guia Prático por Eixo
+        </button>
+
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="checklist">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Checklist da Seção
+        </button>
+
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="calculadora">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="10" y2="18"/><line x1="14" y1="18" x2="16" y2="18"/></svg>
+          Calculadora de Impacto
+        </button>
+
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="sobre-pdca">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Sobre o Projeto (PDCA)
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       CONTEÚDO PRINCIPAL
+       ======================================================================== -->
+  <main class="container">
+
+    <!-- ======================================================================
+         ABA 1: VISÃO GERAL & PILARES
+         ====================================================================== -->
+    <section id="tab-visao-geral" class="tab-panel active" role="tabpanel">
+      <div class="section-header">
+        <span class="section-kicker">Convergência Operacional &amp; Administrativa</span>
+        <h2 class="section-title">Por que unir TI Verde e Segurança da Informação?</h2>
+        <p class="section-desc">
+          Nas seções administrativas da Polícia Militar, cada folha impressa desnecessariamente, cada computador ligado sem bloqueio e cada mídia descartada sem critério representam simultaneamente <strong>desperdício de recursos públicos</strong> e <strong>vulnerabilidade de informação</strong>.
+        </p>
+      </div>
+
+      <div class="sectors-banner">
+        <h3>Aplicabilidade transversal nas Seções Administrativas das OPMs</h3>
+        <p style="font-size: 0.92rem; color: var(--slate-600);">
+          As orientações deste guia foram estruturadas para adaptação imediata em qualquer unidade, comando regional ou departamento administrativo:
+        </p>
+        <div class="sector-tags">
+          <span class="sector-tag">P/1 &bull; Recursos Humanos</span>
+          <span class="sector-tag">P/3 &bull; Planejamento &amp; Instrução</span>
+          <span class="sector-tag">P/4 &bull; Logística &amp; Almoxarifado</span>
+          <span class="sector-tag">Secretaria &amp; Protocolo</span>
+          <span class="sector-tag">Justiça &amp; Disciplina (SJD)</span>
+          <span class="sector-tag">Telemática / Suporte de TI</span>
+          <span class="sector-tag">Aprovisionamento &amp; Frota</span>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon-box icon-navy">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Confidencialidade &amp; LGPD</h3>
+          <p>
+            Reduzir impressões e evitar papel rascunho com dados funcionais diminui drasticamente o extravio de documentos físicos e o acesso indevido a informações pessoais ou administrativas protegidas.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="icon-box icon-emerald">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3>Integridade &amp; Rastreabilidade</h3>
+          <p>
+            Processos digitais oficiais (como o SEI) garantem autenticidade, assinatura eletrônica verificável e histórico completo de tramitação, eliminando cópias paralelas em papel.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="icon-box icon-amber">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3>Disponibilidade &amp; Eficiência</h3>
+          <p>
+            O uso racional de energia, a manutenção preventiva de nobreaks e o desligamento programado de estações prolongam a vida útil do parque tecnológico e evitam falhas críticas no expediente.
+          </p>
+        </article>
+      </div>
+
+      <div class="card" style="background: var(--navy-50); border-color: var(--navy-100);">
+        <h3 style="margin-bottom: 0.35rem;">Como utilizar este espaço na sua unidade?</h3>
+        <p style="margin-bottom: 1rem;">
+          Explore os <strong>4 Eixos Práticos</strong> para consultar procedimentos do dia a dia, aplique o <strong>Checklist da Seção</strong> com sua equipe administrativa e utilize a <strong>Calculadora de Impacto</strong> para estimar resultados em relatórios de gestão ou projetos extensionistas.
+        </p>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="switchTab('guia-pratico')">Explorar Guia Prático</button>
+          <button class="btn btn-outline" onclick="switchTab('checklist')">Iniciar Autoavaliação</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ABA 2: GUIA PRÁTICO POR EIXO
+         ====================================================================== -->
+    <section id="tab-guia-pratico" class="tab-panel" role="tabpanel">
+      <div class="section-header">
+        <span class="section-kicker">Procedimentos Recomendados</span>
+        <h2 class="section-title">Guia Prático por Eixo Temático</h2>
+        <p class="section-desc">
+          Clique em cada eixo para expandir as diretrizes de sustentabilidade e os controles correspondentes de segurança da informação.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filtrar eixos práticos">
+        <button class="filter-btn active" data-filter="all">Todos os Eixos (4)</button>
+        <button class="filter-btn" data-filter="documentos">Documentação &amp; Impressão</button>
+        <button class="filter-btn" data-filter="descarte">Mídias &amp; Logística Reversa</button>
+        <button class="filter-btn" data-filter="energia">Energia &amp; Estações</button>
+        <button class="filter-btn" data-filter="suprimentos">Suprimentos &amp; Ativos</button>
+      </div>
+
+      <div class="axis-list">
+        <!-- EIXO 1 -->
+        <article class="axis-card open" data-category="documentos">
+          <button class="axis-header" aria-expanded="true">
+            <div class="axis-header-left">
+              <span class="axis-number">01</span>
+              <div class="axis-title-group">
+                <h3>Despapelização &amp; Gestão Documental Segura</h3>
+                <span>Tramitação eletrônica oficial, impressão sob demanda e descarte fragmentado</span>
+              </div>
+            </div>
+            <svg class="chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="axis-body">
+            <div class="dual-columns">
+              <div class="pillar-box green">
+                <h4>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                  Prática Sustentável (TI Verde)
+                </h4>
+                <ul>
+                  <li>Priorizar a tramitação 100% digital via sistemas oficiais (ex.: SEI) e assinatura eletrônica institucional.</li>
+                  <li>Evitar imprimir e-mails, despachos internos ou minutas apenas para leitura ou conferência simples.</li>
+                  <li>Configurar impressão frente e verso (duplex) e modo econômico como padrão nas estações da seção.</li>
+                </ul>
+              </div>
+              <div class="pillar-box blue">
+                <h4>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  Controle de Segurança da Informação
+                </h4>
+                <ul>
+                  <li>Utilizar liberação de impressão por PIN/crachá ou recolher imediatamente as folhas na bandeja compartilhada.</li>
+                  <li>Nunca deixar documentos com dados funcionais, escalas ou ocorrências expostos sobre mesas ou impressoras.</li>
+                  <li>Destruir documentos físicos obsoletos com fragmentadora de corte cruzado antes da reciclagem.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="action-tip">
+              <strong>Regra de Ouro na Seção:</strong> Papel impresso sem dono na bandeja da impressora é risco imediato de vazamento de dados (LGPD) e desperdício direto de insumos.
+            </div>
+          </div>
+        </article>
+
+        <!-- EIXO 2 -->
+        <article class="axis-card" data-category="descarte">
+          <button class="axis-header" aria-expanded="false">
+            <div class="axis-header-left">
+              <span class="axis-number">02</span>
+              <div class="axis-title-group">
+                <h3>Descarte Sustentável e Sanitização de Mídias (Logística Reversa)</h3>
+                <span>Destinação ambientalmente correta de e-lixo após eliminação segura de dados</span>
+              </div>
+            </div>
+            <svg class="chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="axis-body">
+            <div class="dual-columns">
+              <div class="pillar-box green">
+                <h4>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                  Prática Sustentável (Logística Reversa)
+                </h4>
+                <ul>
+                  <li>Separar computadores inservíveis, monitores, teclados, cabos e nobreaks para recolhimento via setor de logística/telemática.</li>
+                  <li>Nunca descartar lixo eletrônico em lixo comum, evitando contaminação por metais pesados.</li>
+                  <li>Avaliar reaproveitamento interno de periféricos funcionais antes de solicitar baixa patrimonial.</li>
+                </ul>
+              </div>
+              <div class="pillar-box blue">
+                <h4>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  Sanitização &amp; Proteção de Mídias
+                </h4>
+                <ul>
+                  <li>Apagar arquivos ou formatar rapidamente não impede a recuperação forense de dados armazenados.</li>
+                  <li>Antes da baixa ou doação externa, solicitar sanitização lógica (sobrescrita segura / wipe) à equipe de TI.</li>
+                  <li>Em mídias defeituosas (HDs, SSDs, pendrives, CDs/DVDs), aplicar destruição física certificada conforme norma da corporação.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="action-tip">
+              <strong>Atenção:</strong> Nenhum dispositivo de armazenamento da seção deve sair da carga patrimonial sem registro de baixa e sanitização prévia.
+            </div>
+          </div>
+        </article>
+
+        <!-- EIXO 3 -->
+        <article class="axis-card" data-category="energia">
+          <button class="axis-header" aria-expanded="false">
+            <div class="axis-header-left">
+              <span class="axis-number">03</span>
+              <div class="axis-title-group">
+                <h3>Eficiência Energética &amp; Disponibilidade de TI</h3>
+                <span>Bloqueio de tela ao ausentar-se, desligamento pós-expediente e proteção elétrica</span>
+              </div>
+            </div>
+            <svg class="chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="axis-body">
+            <div class="dual-columns">
+              <div class="pillar-box green">
+                <h4>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  Prática Sustentável (Consumo Consciente)
+                </h4>
+                <ul>
+                  <li>Desligar monitores, impressoras departamentais e estações ao término do expediente administrativo.</li>
+                  <li>Ativar perfil de economia de energia para desligamento automático do monitor após 5 a 10 minutos de inatividade.</li>
+                  <li>Desligar aparelhos de ar-condicionado e iluminação de salas administrativas vazias.</li>
+                </ul>
+              </div>
+              <div class="pillar-box blue">
+                <h4>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  Segurança &amp; Continuidade Operacional
+                </h4>
+                <ul>
+                  <li>Pressionar <strong>Win + L</strong> (ou Ctrl+Alt+Del) sempre que levantar da mesa: economiza energia de tela e bloqueia sessões logadas.</li>
+                  <li>Manter servidores locais, switches e nobreaks em ambiente ventilado e com manutenção preventiva em dia.</li>
+                  <li>Evitar sobrecarga em réguas de tomadas para prevenir curtos-circuitos e perda de disponibilidade.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="action-tip">
+              <strong>Hábito Integrado:</strong> Bloquear a tela ao sair da estação protege sua conta funcional e reduz o consumo energético do monitor durante pausas.
+            </div>
+          </div>
+        </article>
+
+        <!-- EIXO 4 -->
+        <article class="axis-card" data-category="suprimentos">
+          <button class="axis-header" aria-expanded="false">
+            <div class="axis-header-left">
+              <span class="axis-number">04</span>
+              <div class="axis-title-group">
+                <h3>Consumo Consciente de Suprimentos &amp; Rastreabilidade</h3>
+                <span>Uso criterioso de rascunho, logística de toners e controle de inventário</span>
+              </div>
+            </div>
+            <svg class="chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="axis-body">
+            <div class="dual-columns">
+              <div class="pillar-box green">
+                <h4>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                  Prática Sustentável (Suprimentos)
+                </h4>
+                <ul>
+                  <li>Armazenar cartuchos e toners vazios para devolução programada ao almoxarifado/fornecedor (logística reversa).</li>
+                  <li>Reutilizar o verso de folhas impressas apenas para anotações internas de rascunho sem valor formal.</li>
+                  <li>Dimensionar pedidos de material de expediente com base no consumo real mensal da seção.</li>
+                </ul>
+              </div>
+              <div class="pillar-box blue">
+                <h4>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  Filtro de Segurança no Rascunho &amp; Inventário
+                </h4>
+                <ul>
+                  <li><strong>Proibido</strong> usar como rascunho folhas cujo verso contenha CPFs, matrículas, endereços, escalas ou dados de procedimentos.</li>
+                  <li>Manter planilha/sistema atualizado com tombamento e localização de notebooks, tokens, mídias e periféricos da seção.</li>
+                  <li>Comunicar imediatamente qualquer extravio de dispositivo portátil ou mídia removível.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="action-tip">
+              <strong>Critério de Triagem:</strong> Na dúvida se o verso da folha contém dado pessoal ou restrito, não reutilize — encaminhe direto para fragmentação.
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ABA 3: CHECKLIST INTERATIVO DE AUTOAVALIAÇÃO
+         ====================================================================== -->
+    <section id="tab-checklist" class="tab-panel" role="tabpanel">
+      <div class="section-header">
+        <span class="section-kicker">Diagnóstico Rápido da Seção</span>
+        <h2 class="section-title">Checklist Interativo de Autoavaliação</h2>
+        <p class="section-desc">
+          Marque as práticas já adotadas na rotina da sua seção administrativa. O resultado é calculado automaticamente no navegador e pode ser copiado sem dados pessoais para seu relatório PDCA.
+        </p>
+      </div>
+
+      <div class="maturity-panel">
+        <div class="maturity-top">
+          <div>
+            <strong style="font-size: 1.05rem; color: var(--navy-900);" id="score-text">0 de 10 práticas implementadas (0%)</strong>
+            <p style="font-size: 0.85rem; color: var(--slate-500);">Progresso salvo localmente apenas neste dispositivo</p>
+          </div>
+          <span class="maturity-badge" id="maturity-badge">Nível: Diagnóstico Inicial</span>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-container">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="checklist-grid" id="checklist-container">
+        <!-- Itens renderizados via JS para manter sincronia limpa com localStorage -->
+      </div>
+
+      <div class="feedback-box" id="feedback-box">
+        <h4 id="feedback-title">Recomendações Prioritárias para Evolução da Seção</h4>
+        <ul class="feedback-list" id="feedback-list"></ul>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="copy-summary-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copiar Resumo da Avaliação
+        </button>
+        <button class="btn btn-outline" id="reset-checklist-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          Limpar Checklist
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ABA 4: CALCULADORA DE IMPACTO AMBIENTAL & SEGURANÇA
+         ====================================================================== -->
+    <section id="tab-calculadora" class="tab-panel" role="tabpanel">
+      <div class="section-header">
+        <span class="section-kicker">Estimativa de Resultados</span>
+        <h2 class="section-title">Calculadora de Impacto Ambiental &amp; Segurança</h2>
+        <p class="section-desc">
+          Simule o ganho anual da sua seção administrativa ao substituir impressões por fluxos digitais e desligar estações de trabalho fora do expediente.
+        </p>
+      </div>
+
+      <div class="calc-layout">
+        <div class="card">
+          <h3 style="margin-bottom: 1.1rem;">Parâmetros da Seção</h3>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <label for="slider-sheets">Folhas A4 economizadas por semana</label>
+              <span class="slider-val" id="val-sheets">150 folhas/sem</span>
+            </div>
+            <input type="range" id="slider-sheets" min="10" max="1500" step="10" value="150" />
+            <p class="slider-hint">Ex.: minutas, cópias de conferência e despachos mantidos apenas em meio digital.</p>
+          </div>
+
+          <div class="slider-group" style="margin-bottom: 0;">
+            <div class="slider-header">
+              <label for="slider-pcs">Estações desligadas após o expediente</label>
+              <span class="slider-val" id="val-pcs">6 estações</span>
+            </div>
+            <input type="range" id="slider-pcs" min="1" max="50" step="1" value="6" />
+            <p class="slider-hint">Considera ~14h/dia ociosas em dias úteis + finais de semana (~110W médios de conjunto PC + monitor).</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="metrics-grid">
+            <div class="metric-card highlight">
+              <div class="metric-label">Folhas Economizadas / Ano</div>
+              <div class="metric-number" id="out-sheets-year">7.800</div>
+              <div class="metric-note" id="out-sheets-month">~650 folhas por mês</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-label">Resmas Poupadadas / Ano</div>
+              <div class="metric-number" id="out-reams">15,6</div>
+              <div class="metric-note">Pacotes de 500 folhas A4</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-label">Energia Economizada / Ano</div>
+              <div class="metric-number" id="out-kwh">2.402 kWh</div>
+              <div class="metric-note" id="out-kwh-month">~200 kWh por mês</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-label">Documentos Fora de Risco</div>
+              <div class="metric-number" id="out-risk">100%</div>
+              <div class="metric-note" id="out-risk-desc">7.800 folhas físicas a menos expostas a extravio ou descarte indevido</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 1rem; background: var(--emerald-50); border-color: var(--emerald-100);">
+            <p style="font-size: 0.88rem; color: var(--emerald-700);">
+              <strong>Nota Metodológica:</strong> Estimativas baseadas em 52 semanas/ano, resmas padrão de 500 folhas e consumo médio de 0,11 kW por estação completa (desktop + monitor) em modo ativo/ocioso sem desligamento fora do expediente administrativo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ABA 5: SOBRE O PROJETO (METODOLOGIA PDCA)
+         ====================================================================== -->
+    <section id="tab-sobre-pdca" class="tab-panel" role="tabpanel">
+      <div class="section-header">
+        <span class="section-kicker">Extensão &amp; Melhoria Contínua</span>
+        <h2 class="section-title">Estrutura Metodológica PDCA para Replicação</h2>
+        <p class="section-desc">
+          Este guia foi concebido no contexto de um Projeto de Extensão em Segurança da Informação, estruturado pelo ciclo <strong>PDCA (Plan, Do, Check, Act)</strong> para que qualquer seção administrativa possa aplicá-lo de forma organizada.
+        </p>
+      </div>
+
+      <div class="pdca-grid">
+        <article class="pdca-card">
+          <div class="pdca-letter p-bg">P</div>
+          <h3>Plan (Planejar)</h3>
+          <p style="font-size: 0.9rem; color: var(--slate-600); margin-top: 0.35rem;">
+            Mapear os pontos críticos da rotina administrativa: volume de impressões, documentos deixados em bandejas, computadores sem bloqueio automático e destino de mídias antigas.
+          </p>
+        </article>
+
+        <article class="pdca-card">
+          <div class="pdca-letter d-bg">D</div>
+          <h3>Do (Executar)</h3>
+          <p style="font-size: 0.9rem; color: var(--slate-600); margin-top: 0.35rem;">
+            Compartilhar este guia aberto com o efetivo da seção, configurar padrões de economia/bloqueio (Win+L), implantar caixa de descarte seguro para fragmentação e priorizar tramitação digital.
+          </p>
+        </article>
+
+        <article class="pdca-card">
+          <div class="pdca-letter c-bg">C</div>
+          <h3>Check (Verificar)</h3>
+          <p style="font-size: 0.9rem; color: var(--slate-600); margin-top: 0.35rem;">
+            Reaplicar o Checklist de Autoavaliação após 15 ou 30 dias e comparar a evolução do índice de maturidade e a redução de consumo de resmas e energia.
+          </p>
+        </article>
+
+        <article class="pdca-card">
+          <div class="pdca-letter a-bg">A</div>
+          <h3>Act (Agir / Padronizar)</h3>
+          <p style="font-size: 0.9rem; color: var(--slate-600); margin-top: 0.35rem;">
+            Consolidar as práticas aprovadas como rotina permanente da seção e replicar o modelo para outras seções administrativas da unidade.
+          </p>
+        </article>
+      </div>
+
+      <div class="card">
+        <h3>Diretrizes de Conformidade e Segurança deste Portal</h3>
+        <ul style="padding-left: 1.2rem; margin-top: 0.6rem; font-size: 0.92rem; color: var(--slate-700);">
+          <li style="margin-bottom: 0.4rem;"><strong>Sem dados sensíveis ou restritos:</strong> Todo o conteúdo restringe-se a boas práticas públicas de gestão sustentável e segurança da informação.</li>
+          <li style="margin-bottom: 0.4rem;"><strong>Sem identificação de efetivo ou unidade fixa:</strong> Pode ser compartilhado livremente por link do GitHub Pages com qualquer policial militar ou servidor administrativo.</li>
+          <li><strong>Arquitetura estática (100% Client-Side):</strong> Funciona offline após o carregamento e não realiza requisições a bancos de dados externos.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Notificação Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       RODAPÉ INSTITUCIONAL
+       ======================================================================== -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Guia de TI Verde &amp; Segurança da Informação</strong> &mdash; Administração Policial Militar
+      </div>
+      <div>
+        Conteúdo educativo de acesso aberto &bull; Sem coleta de dados &bull; Pronto para GitHub Pages
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT (100% VANILLA, OFFLINE & SEGURO)
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. NAVEGAÇÃO POR ABAS
+         ---------------------------------------------------------------------- */
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+
+      window.switchTab = function (tabId) {
+        tabButtons.forEach((btn) => {
+          const isTarget = btn.dataset.tab === tabId;
+          btn.classList.toggle("active", isTarget);
+          btn.setAttribute("aria-selected", String(isTarget));
+        });
+
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle("active", panel.id === "tab-" + tabId);
+        });
+      };
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      /* ----------------------------------------------------------------------
+         2. GUIA PRÁTICO: ACCORDION & FILTROS
+         ---------------------------------------------------------------------- */
+      const axisCards = document.querySelectorAll(".axis-card");
+      axisCards.forEach((card) => {
+        const header = card.querySelector(".axis-header");
+        header.addEventListener("click", () => {
+          const isOpen = card.classList.toggle("open");
+          header.setAttribute("aria-expanded", String(isOpen));
+        });
+      });
+
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.dataset.filter;
+          filterButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          axisCards.forEach((card) => {
+            const match = filter === "all" || card.dataset.category === filter;
+            card.classList.toggle("hidden", !match);
+          });
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         3. CHECKLIST INTERATIVO & LOCALSTORAGE
+         ---------------------------------------------------------------------- */
+      const STORAGE_KEY = "pm_tiverde_si_checklist_v1";
+
+      const checklistItems = [
+        {
+          id: "item-1",
+          category: "eco",
+          tag: "Sustentabilidade",
+          title: "Priorizamos tramitação digital (SEI/processos eletrônicos) em vez de impressões",
+          sub: "Minutas, despachos e consultas rotineiras são analisados diretamente na tela.",
+          tip: "Estabelecer como regra da seção que documentos internos só sejam impressos quando houver exigência legal física."
+        },
+        {
+          id: "item-2",
+          category: "sec",
+          tag: "Segurança da Informação",
+          title: "Documentos impressos são recolhidos imediatamente ou liberados por PIN/crachá",
+          sub: "Nenhuma folha permanece esquecida na bandeja compartilhada da impressora.",
+          tip: "Habilitar retenção de fila na impressora ou designar conferência imediata após cada impressão."
+        },
+        {
+          id: "item-3",
+          category: "sec",
+          tag: "Segurança & LGPD",
+          title: "Folhas obsoletas com dados funcionais ou pessoais são fragmentadas antes do descarte",
+          sub: "Uso de picotadora (corte cruzado) antes do envio para coleta seletiva.",
+          tip: "Disponibilizar fragmentadora ou caixa lacrada de descarte seguro na própria seção."
+        },
+        {
+          id: "item-4",
+          category: "eco",
+          tag: "Sustentabilidade",
+          title: "Configuramos impressão frente e verso (duplex) e modo econômico como padrão",
+          sub: "Redução imediata de até 40% no consumo de papel A4 e toner.",
+          tip: "Ajustar as preferências padrão de impressão nas estações administrativas."
+        },
+        {
+          id: "item-5",
+          category: "sec",
+          tag: "Segurança da Informação",
+          title: "A equipe bloqueia a estação (Win + L) sempre que se ausenta da mesa",
+          sub: "Bloqueio automático também está ativo para períodos curtos de inatividade.",
+          tip: "Fixar lembrete visual discreto e configurar bloqueio automático de tela em até 5 minutos."
+        },
+        {
+          id: "item-6",
+          category: "eco",
+          tag: "Eficiência Energética",
+          title: "Monitores, impressoras e estações são desligados ao término do expediente",
+          sub: "Evita consumo fantasma noturno e nos finais de semana.",
+          tip: "Incluir a verificação de desligamento de monitores e periféricos no encerramento diário da seção."
+        },
+        {
+          id: "item-7",
+          category: "sec",
+          tag: "Segurança de Mídias",
+          title: "HDs, SSDs, pendrives e PCs antigos passam por sanitização antes da baixa/descarte",
+          sub: "Nenhuma mídia deixa a seção sem sobrescrita segura ou destruição certificada.",
+          tip: "Solicitar formalmente a sanitização lógica ou destruição física à equipe de TI antes do recolhimento."
+        },
+        {
+          id: "item-8",
+          category: "eco",
+          tag: "Logística Reversa",
+          title: "Lixo eletrônico e toners vazios são encaminhados para logística reversa",
+          sub: "Separação adequada de suprimentos e equipamentos inservíveis.",
+          tip: "Manter ponto de coleta interno para toners vazios e periféricos avariados."
+        },
+        {
+          id: "item-9",
+          category: "sec",
+          tag: "Controle & LGPD",
+          title: "Papel rascunho passa por triagem rigorosa para não expor dados no verso",
+          sub: "Folhas com matrículas, CPFs, escalas ou ocorrências nunca viram bloco de rascunho.",
+          tip: "Orientar o efetivo a reutilizar apenas impressões de caráter estritamente público ou genérico."
+        },
+        {
+          id: "item-10",
+          category: "eco",
+          tag: "Gestão & Continuidade",
+          title: "Há controle atualizado dos ativos de TI e manutenção preventiva de nobreaks",
+          sub: "Rastreabilidade patrimonial e proteção contra quedas de energia.",
+          tip: "Revisar trimestralmente o inventário de equipamentos e testar autonomia dos nobreaks da seção."
+        }
+      ];
+
+      let checkedState = {};
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) checkedState = JSON.parse(saved);
+      } catch (e) {
+        checkedState = {};
+      }
+
+      const checklistContainer = document.getElementById("checklist-container");
+      const scoreText = document.getElementById("score-text");
+      const maturityBadge = document.getElementById("maturity-badge");
+      const progressFill = document.getElementById("progress-fill");
+      const progressBarContainer = document.getElementById("progress-bar-container");
+      const feedbackTitle = document.getElementById("feedback-title");
+      const feedbackList = document.getElementById("feedback-list");
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedState));
+        } catch (e) {
+          // Ignora silenciosamente se storage estiver restrito
+        }
+      }
+
+      function renderChecklist() {
+        checklistContainer.innerHTML = "";
+        checklistItems.forEach((item) => {
+          const isChecked = Boolean(checkedState[item.id]);
+          const label = document.createElement("label");
+          label.className = "check-item" + (isChecked ? " checked" : "");
+          label.innerHTML = `
+            <input type="checkbox" data-id="${item.id}" ${isChecked ? "checked" : ""} />
+            <div class="check-content">
+              <span class="check-tag ${item.category === "sec" ? "tag-sec" : "tag-eco"}">${item.tag}</span>
+              <span class="check-title">${item.title}</span>
+              <span class="check-sub">${item.sub}</span>
+            </div>
+          `;
+
+          const checkbox = label.querySelector("input");
+          checkbox.addEventListener("change", () => {
+            checkedState[item.id] = checkbox.checked;
+            label.classList.toggle("checked", checkbox.checked);
+            saveState();
+            updateMaturity();
+          });
+
+          checklistContainer.appendChild(label);
+        });
+
+        updateMaturity();
+      }
+
+      function updateMaturity() {
+        const total = checklistItems.length;
+        const done = checklistItems.filter((i) => checkedState[i.id]).length;
+        const pct = Math.round((done / total) * 100);
+
+        scoreText.textContent = `${done} de ${total} práticas implementadas (${pct}%)`;
+        progressFill.style.width = pct + "%";
+        progressBarContainer.setAttribute("aria-valuenow", String(pct));
+
+        if (pct === 0) {
+          maturityBadge.textContent = "Nível: Diagnóstico Inicial";
+          maturityBadge.style.background = "#f1f5f9";
+          maturityBadge.style.color = "#334155";
+        } else if (pct <= 40) {
+          maturityBadge.textContent = "Nível: Em Estruturação";
+          maturityBadge.style.background = "#fef3c7";
+          maturityBadge.style.color = "#92400e";
+        } else if (pct <= 70) {
+          maturityBadge.textContent = "Nível: Em Evolução";
+          maturityBadge.style.background = "#e0f2fe";
+          maturityBadge.style.color = "#075985";
+        } else if (pct < 100) {
+          maturityBadge.textContent = "Nível: Seção Consolidada";
+          maturityBadge.style.background = "#d1fae5";
+          maturityBadge.style.color = "#065f46";
+        } else {
+          maturityBadge.textContent = "Nível: Seção Modelo (100%)";
+          maturityBadge.style.background = "#059669";
+          maturityBadge.style.color = "#ffffff";
+        }
+
+        const pending = checklistItems.filter((i) => !checkedState[i.id]);
+        feedbackList.innerHTML = "";
+
+        if (pending.length === 0) {
+          feedbackTitle.textContent = "Excelente! Todas as boas práticas foram marcadas.";
+          const li = document.createElement("li");
+          li.textContent = "Mantenha revisões periódicas (ciclo PDCA) para garantir a continuidade com novos integrantes da seção.";
+          feedbackList.appendChild(li);
+        } else {
+          feedbackTitle.textContent = `Ações Recomendadas (${pending.length} oportunidade(s) de melhoria):`;
+          pending.slice(0, 4).forEach((item) => {
+            const li = document.createElement("li");
+            li.textContent = item.tip;
+            feedbackList.appendChild(li);
+          });
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         4. COPIAR RESUMO (SEM DADOS PESSOAIS) & TOAST
+         ---------------------------------------------------------------------- */
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3000);
+      }
+
+      document.getElementById("copy-summary-btn").addEventListener("click", () => {
+        const total = checklistItems.length;
+        const doneItems = checklistItems.filter((i) => checkedState[i.id]);
+        const pendingItems = checklistItems.filter((i) => !checkedState[i.id]);
+        const pct = Math.round((doneItems.length / total) * 100);
+
+        const lines = [
+          "AUTOAVALIAÇÃO - TI VERDE & SEGURANÇA DA INFORMAÇÃO (SEÇÃO ADMINISTRATIVA PM)",
+          `Resultado Geral: ${doneItems.length}/${total} práticas implementadas (${pct}%) - ${maturityBadge.textContent}`,
+          "",
+          "Práticas Implementadas:"
+        ];
+
+        if (doneItems.length === 0) {
+          lines.push("- Nenhuma prática marcada até o momento.");
+        } else {
+          doneItems.forEach((i) => lines.push(`- [OK] ${i.title}`));
+        }
+
+        lines.push("", "Oportunidades de Melhoria (Plano de Ação PDCA):");
+        if (pendingItems.length === 0) {
+          lines.push("- Todas as diretrizes do guia estão implementadas.");
+        } else {
+          pendingItems.forEach((i) => lines.push(`- [Pendente] ${i.tip}`));
+        }
+
+        const text = lines.join("\n");
+        const tempArea = document.createElement("textarea");
+        tempArea.value = text;
+        tempArea.style.position = "fixed";
+        tempArea.style.opacity = "0";
+        document.body.appendChild(tempArea);
+        tempArea.select();
+
+        try {
+          document.execCommand("copy");
+          showToast("Resumo copiado! Pronto para colar no seu relatório PDCA.");
+        } catch (err) {
+          showToast("Não foi possível copiar automaticamente.");
+        }
+        document.body.removeChild(tempArea);
+      });
+
+      document.getElementById("reset-checklist-btn").addEventListener("click", () => {
+        checkedState = {};
+        saveState();
+        renderChecklist();
+        showToast("Checklist reiniciado.");
+      });
+
+      renderChecklist();
+
+      /* ----------------------------------------------------------------------
+         5. CALCULADORA DE IMPACTO AMBIENTAL & SEGURANÇA
+         ---------------------------------------------------------------------- */
+      const sliderSheets = document.getElementById("slider-sheets");
+      const sliderPcs = document.getElementById("slider-pcs");
+
+      const valSheets = document.getElementById("val-sheets");
+      const valPcs = document.getElementById("val-pcs");
+
+      const outSheetsYear = document.getElementById("out-sheets-year");
+      const outSheetsMonth = document.getElementById("out-sheets-month");
+      const outReams = document.getElementById("out-reams");
+      const outKwh = document.getElementById("out-kwh");
+      const outKwhMonth = document.getElementById("out-kwh-month");
+      const outRiskDesc = document.getElementById("out-risk-desc");
+
+      function formatBR(num, decimals = 0) {
+        return num.toLocaleString("pt-BR", {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      function updateCalculator() {
+        const weeklySheets = Number(sliderSheets.value);
+        const pcsCount = Number(sliderPcs.value);
+
+        valSheets.textContent = `${formatBR(weeklySheets)} folhas/sem`;
+        valPcs.textContent = pcsCount === 1 ? "1 estação" : `${pcsCount} estações`;
+
+        const annualSheets = weeklySheets * 52;
+        const monthlySheets = Math.round(annualSheets / 12);
+        const annualReams = annualSheets / 500;
+
+        // Cálculo energético conservador:
+        // ~118 horas ociosas por semana fora do expediente administrativo (noites + fim de semana)
+        // 0.11 kW por estação (computador + monitor ligados) * 52 semanas = ~675 kWh/ano por estação,
+        // aplicando fator conservador de 0.65 para modos de espera parciais (~400 kWh/ano por estação).
+        const annualKwh = Math.round(pcsCount * 400.4);
+        const monthlyKwh = Math.round(annualKwh / 12);
+
+        outSheetsYear.textContent = formatBR(annualSheets);
+        outSheetsMonth.textContent = `~${formatBR(monthlySheets)} folhas por mês`;
+        outReams.textContent = formatBR(annualReams, 1);
+        outKwh.textContent = `${formatBR(annualKwh)} kWh`;
+        outKwhMonth.textContent = `~${formatBR(monthlyKwh)} kWh por mês`;
+        outRiskDesc.textContent = `${formatBR(annualSheets)} folhas físicas a menos expostas a extravio ou descarte indevido`;
+      }
+
+      sliderSheets.addEventListener("input", updateCalculator);
+      sliderPcs.addEventListener("input", updateCalculator);
+      updateCalculator();
+    })();
+  </script>
+</body>
+</html>
